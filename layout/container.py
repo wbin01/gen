@@ -175,7 +175,8 @@ class Container(Margin, Padding, Size, Add, Layout):
             0, 0,
             self.width + self.margin[1] + self.margin[3] - 2,
             self.height + self.margin[0] + self.margin[2] - 2,
-            (color[0], color[1], color[2], 255), self._platform.style.Frame['BASE']['radius'])
+            (color[0], color[1], color[2], 255),
+            self._platform.style.Frame['BASE']['radius'])
         
     def _draw(self, mode: str = None) -> None:
         if True:

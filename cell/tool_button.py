@@ -29,9 +29,10 @@ class ToolButton(Cell):
             size=22,
             theme=self._platform.icon_theme,
             extensions=['png', 'svg', 'xpm'])
+        
         if not self._icon_path:
             self._icon_path = (self._platform.style.EmptyIconSymbolic
-                if self._platform.style.ModeColor == 'dark' else self._platform.style.EmptyIcon)
+                if self._platform.is_dark else self._platform.style.EmptyIcon)
 
         self._icon_x = 0
         self._icon_y = 0

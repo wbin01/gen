@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -9,36 +10,30 @@ from .style import Style
 from ..tools import color, DesktopEntry
 
 
-class PlatformX(object):
-    """..."""
-    def __init__(self, theme: str = None, icon_theme: str = None) -> None:
-        self.de = 'plasma'
-        self.icon_theme = icon_theme
-        self.os = None
-        self.theme = 'glitch'
-        self.style = Style()
-
-
 class Platform(object):
     """..."""
-    def __init__(self, theme: str = None, icon_theme: str = None) -> None:
+    def __init__(self) -> None:
         self._os_desk = OSDesk()
-        self._de = self._args('desktop')
-        self._icon = Icon(self._de)
 
         # Properties
+        self._accent_color = '#FF3C8CBD'
         self._controls_order = None
+        self._de = self._args('desktop')
         self._display_server = None
         self._global_menu = None
-        self._icon_theme = icon_theme
+        self._icon_theme = None
         self._os = None
-        self._theme = theme
+        self._theme = None
         self._style = None
+        self._is_dark = False
 
         # Set
-        self._breezerc = None
-        self._kde_globals = None
-        self._kwinrc = None
+        self._icon = Icon(self._de)
+        self._breezerc = self._set_breezerc()
+        self._kde_globals = self._set_kde_globals()
+        self._kwinrc = self._set_kwinrc()
+        self._lxqt_conf = self._set_lxqt_conf()
+        self._set_themes()
 
     @property
     def control_buttons_order(self) -> tuple:
@@ -73,10 +68,8 @@ class Platform(object):
             self._controls_order = ('close',), ('max',)
 
         elif self.de == 'plasma':
-            filerc = os.path.join(os.environ['HOME'], '.config', 'kwinrc')
-            if not os.path.isfile(filerc):
+            if not self._kwinrc:
                 self._controls_order = ('close', 'max', 'min'), ('icon',)
-            kwinrc = DesktopEntry(url=filerc).content
 
             left_buttons = 'M'  # M = icon, F = above all
             right_buttons = 'IAX'  # X = close, A = max, I = min
@@ -84,12 +77,12 @@ class Platform(object):
             kdecoration = '[org.kde.kdecoration2]'
             buttons_on_left = 'ButtonsOnLeft'
             buttons_on_right = 'ButtonsOnRight'
-            if kdecoration in kwinrc:
-                if buttons_on_left in kwinrc[kdecoration]:
-                    left_buttons = kwinrc[kdecoration][buttons_on_left]
+            if kdecoration in self._kwinrc:
+                if buttons_on_left in self._kwinrc[kdecoration]:
+                    left_buttons = self._kwinrc[kdecoration][buttons_on_left]
 
-                if buttons_on_right in kwinrc[kdecoration]:
-                    right_buttons = kwinrc[kdecoration][buttons_on_right]
+                if buttons_on_right in self._kwinrc[kdecoration]:
+                    right_buttons = self._kwinrc[kdecoration][buttons_on_right]
 
             d = {'X': 'close', 'A': 'max', 'I': 'min', 'M': 'icon'}
             self._controls_order = tuple(
@@ -122,6 +115,23 @@ class Platform(object):
     @display_server.setter
     def display_server(self, display_server: str | None) -> None:
         self._display_server = display_server
+    
+    @property
+    def global_menu(self) -> bool:
+        """..."""
+        if self._global_menu is not None: return self._global_menu
+        self._global_menu = False
+
+        if self._de == 'plasma':
+            group, key = '[Windows]', 'BorderlessMaximizedWindows'
+            if group in self._kwinrc and key in self._kwinrc[group]:
+                if self._kwinrc[group][key] == 'true': self._global_menu = True
+
+        return self._global_menu
+
+    @global_menu.setter
+    def global_menu(self, global_menu: bool) -> None:
+        self._global_menu = global_menu
 
     @property
     def icon_theme(self) -> str | None:
@@ -133,28 +143,16 @@ class Platform(object):
 
     @icon_theme.setter
     def icon_theme(self, icon_theme: str | None) -> None:
-        """..."""
         self._icon_theme = icon_theme
-
+    
     @property
-    def global_menu(self) -> bool:
+    def is_dark(self) -> bool:
         """..."""
-        if self._global_menu is not None:
-            return self._global_menu
+        return self._is_dark
 
-        if not self._kwinrc:
-            self._set_kwinrc()
-
-        self._global_menu = False
-        group, key = '[Windows]', 'BorderlessMaximizedWindows'
-        if group in self._kwinrc and key in self._kwinrc[group]:
-            if self._kwinrc[group][key] == 'true': self._global_menu = True
-
-        return self._global_menu
-
-    @global_menu.setter
-    def global_menu(self, global_menu: bool) -> None:
-        self._global_menu = global_menu
+    @is_dark.setter
+    def is_dark(self, is_dark: bool) -> None:
+        self._is_dark = is_dark
 
     @property
     def os(self) -> str:
@@ -173,12 +171,20 @@ class Platform(object):
         """..."""
         if not self._style:
             self._style = Style()
-
         return self._style
 
     @style.setter
     def style(self, style: dict | None) -> None:
         self._style = style
+    
+    @property
+    def theme(self) -> str:
+        """..."""
+        return self._theme
+
+    @theme.setter
+    def theme(self, theme: str | None) -> None:
+        self._theme = theme
 
     def icon_source(
             self, source: str | None, dark: bool = None, size: int = 16
@@ -211,18 +217,103 @@ class Platform(object):
 
             return desktop if desktop else self._os_desk.desktop_environment
         return None
+    
+    def _set_themes(self) -> None:
+        cinnamon_themes = {
+            'aqua':   '#FF1F9EDE', 'blue':   '#FF0C75DE', 'brown': '#FFB7865E',
+            'grey':   '#FF70737A', 'orange': '#FFFF7139', 'pink':  '#FFE54980',
+            'purple': '#FF8C5DD9', 'red':    '#FFE82127', 'sand':  '#FFC5A07C',
+            'teal':   '#FF199CA8'}
 
+        if self._de == 'cinnamon':
+            # Name
+            cmd = subprocess.run(
+                'gsettings get org.cinnamon.theme name',
+                shell=True, capture_output=True, text=True)
+            theme = cmd.stdout.strip().strip("'").strip('"')
+            self._theme = theme if theme else 'Mint-Y'
+
+            # Accent
+            theme_name_end = self._theme.lower().split('-')[-1]
+            accent = '#FF35A854'
+            if theme_name_end in cinnamon_themes:
+                accent = cinnamon_themes[theme_name_end]
+            self._accent_color = accent
+
+            # Dark
+            if 'dark' in self._theme.lower():
+                self._is_dark = True
+
+        elif self._de == 'lxqt':
+            # Name
+            self._theme = 'Greybird'
+
+            # Accent
+            if ('[Palette]' in self._lxqt_conf and
+                    'highlight_color' in self._lxqt_conf['[Palette]']):
+                accent = self._lxqt_conf['[Palette]']['highlight_color']
+
+                if accent: self._accent_color = accent
+
+            # Dark
+            if ('[Palette]' in self._lxqt_conf and
+                    'window_color' in self._lxqt_conf['[Palette]']):
+                bg = self._lxqt_conf['[Palette]']['window_color']
+                
+                if bg: self._is_dark = color.is_dark(color.hex_to_rgba(bg))
+
+        elif self._de == 'pantheon':
+            self._theme = 'elementary'
+            self._is_dark = True
+
+        elif self._de == 'plasma':
+            
+            # Name
+            if ('[General]' in self._kde_globals and
+                    'ColorScheme' in self._kde_globals['[General]']):
+                theme = self._kde_globals['[General]']['ColorScheme']
+                self._theme = theme if theme else 'breeze'
+
+            # Accent
+            if ('[General]' in self._kde_globals and
+                    'AccentColor' in self._kde_globals['[General]']):
+                accent = color.plasma_color_to_hex(
+                    self._kde_globals['[General]']['AccentColor'])
+
+                if accent: self._accent_color = accent
+
+            # Dark
+            if ('[Colors:Window]' in self._kde_globals and
+                    'BackgroundNormal' in self._kde_globals['[Colors:Window]']):
+                bg = color.plasma_color_to_hex(
+                    self._kde_globals['[Colors:Window]']['BackgroundNormal'])
+
+                if bg: self._is_dark = color.is_dark(color.hex_to_rgba(bg))
+
+        elif 'windows' in self._de:
+            self._theme = 'windows'
+            self._is_dark = False
+
+        else: # Glitch
+            self._theme = 'glitch'
+            self._is_dark = True
+    
     def _set_kwinrc(self) -> dict:
-        filerc = os.path.join(os.environ['HOME'], '.config', 'kwinrc')
-        self._kwinrc = (
-            DesktopEntry(url=filerc).content if os.path.isfile(filerc) else {})
+        path = Path(os.environ['HOME'])/'.config'/'kwinrc'
+        if path.exists(): return DesktopEntry(url=path).content
+        return None
 
     def _set_breezerc(self) -> dict:
-        filerc = os.path.join(os.environ['HOME'], '.config', 'breezerc')
-        self._breezerc = (
-            DesktopEntry(url=filerc).content if os.path.isfile(filerc) else {})
+        path = Path(os.environ['HOME'])/'.config'/'breezerc'
+        if path.exists(): return DesktopEntry(url=path).content
+        return None
     
     def _set_kde_globals(self) -> dict:
-        filerc = os.path.join(os.environ['HOME'], '.config', 'kdeglobals')
-        self._kde_globals = (
-            DesktopEntry(url=filerc).content if os.path.isfile(filerc) else {})
+        path = Path(os.environ['HOME'])/'.config'/'kdeglobals'
+        if path.exists(): return DesktopEntry(url=path).content
+        return None
+    
+    def _set_lxqt_conf(self) -> dict:
+        path = Path(os.environ['HOME'])/'.config'/'lxqt'/'lxqt.conf'
+        if path.exists(): return DesktopEntry(url=path).content
+        return None

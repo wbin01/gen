@@ -10,10 +10,6 @@ class Style(object):
     EmptyIcon = PATH/'static/icons/empty.svg'
     EmptyIconSymbolic = PATH/'static/icons/empty-symbolic.svg'
 
-    Name = 'Glitch'
-    ModeColor = 'dark'
-    AccentColor = '#FF3C8CBD'
-
     Frame = {
         'BASE': {
             'background-color': (20, 20, 20, 240),

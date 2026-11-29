@@ -25,6 +25,8 @@ class Header(Box):
         self.height = 32
         self.margin = 0, 0, 3, 0
 
+        order = self._platform.control_buttons_order
+
         desk_env = 'plasma'
         buttons_path = PATH/'static'/'control_button'
         base = buttons_path/desk_env
