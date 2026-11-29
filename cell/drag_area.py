@@ -150,6 +150,7 @@ class DragArea(Cell):
 
         if self._center_ref:
             self._txt_x = self._center_ref.width // 2 - (self._txt_w // 2)
+            if self._txt_x < self._x: self._txt_x = self._x
     
     def _draw_rects(self, state: str = 'BASE'):
         radius = 0

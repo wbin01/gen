@@ -9,39 +9,36 @@ from .style import Style
 from ..tools import color, DesktopEntry
 
 
+class PlatformX(object):
+    """..."""
+    def __init__(self, theme: str = None, icon_theme: str = None) -> None:
+        self.de = 'plasma'
+        self.icon_theme = icon_theme
+        self.os = None
+        self.theme = 'glitch'
+        self.style = Style()
+
+
 class Platform(object):
     """..."""
     def __init__(self, theme: str = None, icon_theme: str = None) -> None:
         self._os_desk = OSDesk()
         self._de = self._args('desktop')
         self._icon = Icon(self._de)
-        self._style = Style(self._de)
 
         # Properties
-        self._accent_color = None
         self._controls_order = None
-        self._dark_variant = None
         self._display_server = None
         self._global_menu = None
         self._icon_theme = icon_theme
         self._os = None
         self._theme = theme
+        self._style = None
 
         # Set
         self._breezerc = None
         self._kde_globals = None
         self._kwinrc = None
-
-    @property
-    def accent_color(self) -> str:
-        """..."""
-        if not self._accent_color:
-            self._accent_color = self._style.accent_color
-        return self._accent_color
-
-    @accent_color.setter
-    def accent_color(self, accent_color: str) -> None:
-        self._accent_color = accent_color
 
     @property
     def control_buttons_order(self) -> tuple:
@@ -107,21 +104,6 @@ class Platform(object):
         return self._controls_order
 
     @property
-    def dark_variant(self) -> bool:
-        """..."""
-        if self._dark_variant is not None:
-            return self._dark_variant
-
-        self._dark_variant = color.is_dark(
-            color.hex_to_rgba(self.style['[MainFrame]']['background_color']))
-
-        return self._dark_variant
-
-    @dark_variant.setter
-    def dark_variant(self, dark_variant: bool) -> None:
-        self._dark_variant = dark_variant
-
-    @property
     def de(self) -> str:
         """..."""
         return self._de
@@ -185,28 +167,18 @@ class Platform(object):
     @os.setter
     def os(self, operational_system: str | None) -> None:
         self._os = operational_system
-
+    
     @property
     def style(self) -> dict:
         """..."""
         if not self._style:
             self._style = Style()
 
-        return self._style.style
+        return self._style
 
     @style.setter
     def style(self, style: dict | None) -> None:
         self._style = style
-
-    @property
-    def theme(self) -> str | None:
-        """..."""
-        return self._style.theme
-
-    @theme.setter
-    def theme(self, theme: str | None) -> None:
-        """..."""
-        self._style.theme = theme
 
     def icon_source(
             self, source: str | None, dark: bool = None, size: int = 16

@@ -2,10 +2,12 @@
 from ..control import Signal
 from ..flag import State
 from ..mixin import Core
-
+from ..platform_ import Platform
 
 class UIObject(Core):
     """..."""
+    _platform = Platform()
+
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         """..."""

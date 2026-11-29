@@ -3,7 +3,7 @@ import copy
 import time
 
 from ..cell import Cell
-from ..ui import UIObject, Theme
+from ..ui import UIObject
 
 
 class Layout(UIObject):
@@ -22,7 +22,7 @@ class Layout(UIObject):
         self._y = 0
         self._fill_height = None
         self._fill_width = None
-        self.style = copy.deepcopy(Theme.Layout)
+        self.style = copy.deepcopy(self._platform.style.Layout)
     
     def __repr__(self) -> str:
         return f'{self.__class__.__name__}()'

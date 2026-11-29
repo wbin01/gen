@@ -1,31 +1,13 @@
 #!/usr/bin/env python3
 import copy
-import ctypes
-from pathlib import Path
 
-import sdl3
-
-from ..flag import Fill
+from ..flag import Fill, StyleClass
 from ..mixin import Margin, Padding, Size
-from ..ui import UIObject, Theme
-from ..flag import StyleClass
-from ..platform_.icon import Icon
-from ..platform_.os_desk import OSDesk
-
-
-PATH = Path(__file__).resolve().parent.parent
+from ..ui import UIObject
 
 
 class Cell(Margin, Padding, Size, UIObject):
     """..."""
-    _os_desk = OSDesk()
-    _icon = Icon(_os_desk.desktop_environment)
-    _icon_theme = _icon.icon_theme()
-    _empty_icon = PATH/'static/icons/empty.svg'
-    _empty_icon_dark = PATH/'static/icons/empty-dark.svg'
-    _mode_color = Theme.ModeColor
-    _accent_color = Theme.AccentColor
-    _theme_name = Theme.Name
     def __init__(
             self, style_class: str = None, fill: Fill = Fill.XY,
             *args, **kwargs) -> None:
@@ -76,23 +58,23 @@ class Cell(Margin, Padding, Size, UIObject):
     def style_class(self, style_class: str) -> None:
 
         class_name = self.__class__.__name__
-        if not hasattr(Theme, class_name):
+        if not hasattr(self._platform.style, class_name):
             class_name = self.__class__.__base__.__name__
         
         theme = None
-        if hasattr(Theme, class_name):
-            theme = getattr(Theme, class_name)
+        if hasattr(self._platform.style, class_name):
+            theme = getattr(self._platform.style, class_name)
 
         class_theme = None
         if style_class:
             if isinstance(style_class, StyleClass):
-                class_theme = Theme.classes[style_class.value]
+                class_theme = self._platform.style.classes[style_class.value]
             else:
-                if style_class in Theme.classes:
-                    class_theme = Theme.classes[style_class]
+                if style_class in self._platform.style.classes:
+                    class_theme = self._platform.style.classes[style_class]
                 else:
-                    Theme.classes[style_class] = theme
-                    class_theme = Theme.classes[style_class]
+                    self._platform.style.classes[style_class] = theme
+                    class_theme = self._platform.style.classes[style_class]
 
         theme = copy.deepcopy(theme)
         if theme and class_theme:
@@ -108,8 +90,8 @@ class Cell(Margin, Padding, Size, UIObject):
             else:
                 state_id = style_class + str(id(self))
             
-            Theme.classes[state_id] = copy.deepcopy(theme)
-            theme = Theme.classes[state_id]
+            self._platform.style.classes[state_id] = copy.deepcopy(theme)
+            theme = self._platform.style.classes[state_id]
         
         self._style_class = style_class
         self._style = theme

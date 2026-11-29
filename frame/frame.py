@@ -10,7 +10,7 @@ from ..cell import Input
 from ..control import Signal
 from ..flag import ResizeArea, Cursor, StyleClass, FrameState
 from ..layout import Col
-from ..ui import UIObject, Drawer, Theme
+from ..ui import UIObject, Drawer
 
 
 class Layout:
@@ -19,7 +19,6 @@ class Layout:
 
 class Frame(UIObject):
     """..."""
-    _theme = Theme
 
     def __init__(
             self, title: str,
@@ -80,7 +79,7 @@ class Frame(UIObject):
         sdl3.SDL_SetRenderVSync(self._renderer , 1)  # Opt 1=on 0=off -1=adapt
 
         self._drawer = Drawer(self._renderer )
-        self._style = self._theme
+        self._style = self._platform.style
         self._tt_frame = None
 
         # Loop

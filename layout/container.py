@@ -3,7 +3,6 @@ from .layout import Layout
 from ..cell import Cell
 from ..flag import Align, Fill
 from ..mixin import Add, Margin, Padding, Size
-from ..ui import Theme
 
 
 class ColExpander(Cell):
@@ -168,19 +167,19 @@ class Container(Margin, Padding, Size, Add, Layout):
             0, 0,
             self.width + self.margin[1] + self.margin[3],
             self.height + self.margin[0] + self.margin[2],
-            Theme.Frame['BASE']['accent-color'],
-            Theme.Frame['BASE']['radius'])
+            self._platform.style.Frame['BASE']['accent-color'],
+            self._platform.style.Frame['BASE']['radius'])
         
-        color = Theme.Frame['BASE']['background-color']
+        color = self._platform.style.Frame['BASE']['background-color']
         self._drawer.rect(
             0, 0,
             self.width + self.margin[1] + self.margin[3] - 2,
             self.height + self.margin[0] + self.margin[2] - 2,
-            (color[0], color[1], color[2], 255), Theme.Frame['BASE']['radius'])
+            (color[0], color[1], color[2], 255), self._platform.style.Frame['BASE']['radius'])
         
     def _draw(self, mode: str = None) -> None:
         if True:
-            bd_color = Theme.Frame['BASE']['accent-color']
+            bd_color = self._platform.style.Frame['BASE']['accent-color']
             width = self.width
             height = self.height
             
