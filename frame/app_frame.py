@@ -21,45 +21,76 @@ class Header(Box):
     def __init__(self, frame, *args, **kwargs) -> None:
         super().__init__(frame=frame, horizontal=True, *args, **kwargs)
         self.fill = Fill.X
-        self.padding = 0
-        self.height = 32
-        self.margin = 0, 0, 3, 0
-
-        order = self._platform.control_buttons_order
+        #self.padding = 0
 
         desk_env = 'plasma'
         buttons_path = PATH/'static'/'control_button'
         base = buttons_path/desk_env
         default_app_icon = PATH/'static'/'icons'/'app.svg'
+        
+        self.margin = -2, 4, 5, 4
+        self._control_spacing = 3
+        close_icon = base/'window-close-b-symbolic.svg'
+        close_hover_icon = base/'window-close-b-hover-symbolic.svg'
+        close_clicked_icon = base/'window-close-clicked-symbolic.svg'
 
-        icon_close = base/'window-close-b-symbolic.svg'
-        icon_close_hover = base/'window-close-b-hover-symbolic.svg'
-        icon_close_clicked = base/'window-close-clicked-symbolic.svg'
-        self._close_control = self.add(
-            ControlButton(icon_close, icon_close_hover, icon_close_clicked))
+        max_icon = base/'go-up-symbolic.svg'
+        max_hover_icon = base/'go-up-hover-symbolic.svg'
+        max_clicked_icon = base/'go-up-clicked-symbolic.svg'
+
+        min_icon = base/'go-down-symbolic.svg'
+        min_hover_icon = base/'go-down-hover-symbolic.svg'
+        min_clicked_icon = base/'go-down-clicked-symbolic.svg'
+
+        if frame._platform.de == 'plasma':
+            pass
+            
+        self._close_control = ControlButton(
+            close_icon, close_hover_icon, close_clicked_icon)
         self._close_control.released.connect(lambda _: frame.close())
 
-        icon_max = base/'go-up-symbolic.svg'
-        icon_max_hover = base/'go-up-hover-symbolic.svg'
-        icon_max_clicked = base/'go-up-clicked-symbolic.svg'
-        self._max_control = self.add(
-            ControlButton(icon_max, icon_max_hover, icon_max_clicked))
+        self._max_control = ControlButton(
+            max_icon, max_hover_icon, max_clicked_icon)
         self._max_control.released.connect(lambda _: frame.toggle_maximize())
         
-        icon_min = base/'go-down-symbolic.svg'
-        icon_min_hover = base/'go-down-hover-symbolic.svg'
-        icon_min_clicked = base/'go-down-clicked-symbolic.svg'
-        self._min_control = self.add(
-            ControlButton(icon_min, icon_min_hover, icon_min_clicked))
+        self._min_control = ControlButton(
+            min_icon, min_hover_icon, min_clicked_icon)
         self._min_control.released.connect(
             lambda _: setattr(frame, 'frame_state', FrameState.MIN))
         
+        self._app_icon = Icon(default_app_icon)
+
+        self._left_container = self.add(Row(fill=Fill.NONE, align=Align.START))
+        self._left_container.spacing = self._control_spacing
         self._left = self.add(Row(fill=Fill.X, align=Align.START))
+        self._left.padding = 2, 0, 0, 4
         self.add(DragArea('Title', center=frame))
         self._right = self.add(Row(fill=Fill.X, align=Align.END))
+        self._right.padding = 2, 0, 0, 4
+        self._right_container = self.add(Row(fill=Fill.NONE, align=Align.END))
+        self._right_container.spacing = self._control_spacing
 
-        self._r = self.add(Row(fill=Fill.NONE, align=Align.END))
-        self._app_icon = self._r.add(Icon(default_app_icon))
+        left, right = self._platform.control_buttons_order
+        self._add_controls(left)
+        self._add_controls(right, True)
+    
+    def _add_controls(self, items: tuple, is_right: bool = False) -> None:
+        adder = self._right_container if is_right else self._left_container
+        w = 0
+        for item in items:
+            if item == 'close':
+                adder.add(self._close_control)
+                w += self._close_control.width + self._control_spacing
+            elif item == 'max':
+                adder.add(self._max_control)
+                w += self._max_control.width + self._control_spacing
+            elif item == 'min':
+                adder.add(self._min_control)
+                w += self._min_control.width + self._control_spacing
+            else:
+                adder.add(self._app_icon)
+                w += self._app_icon.width + self._control_spacing
+        if len(items) > 1: adder.width = w - self._control_spacing
     
     @property
     def left(self) -> Row:
