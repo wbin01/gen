@@ -23,15 +23,21 @@ class Header(Box):
         self.fill = Fill.X
         #self.padding = 0
 
-        desk_env = 'plasma'
-        buttons_path = PATH/'static'/'control_button'
-        base = buttons_path/desk_env
-        default_app_icon = PATH/'static'/'icons'/'app.svg'
-        
         self.margin = -2, 4, 5, 4
         self._control_spacing = 3
-        close_icon = base/'window-close-b-symbolic.svg'
-        close_hover_icon = base/'window-close-b-hover-symbolic.svg'
+        desktop, alt = frame._platform.de, 'b-'
+
+        if 'windows' in desktop:
+            alt = ''
+            self.margin = -2, 0, 5, 0
+            self._control_spacing = 0
+        
+        buttons_path = PATH/'static'/'control_button'
+        base = buttons_path/desktop
+        default_app_icon = PATH/'static'/'icons'/'app.svg'
+        
+        close_icon = base/f'window-close-{alt}symbolic.svg'
+        close_hover_icon = base/f'window-close-{alt}hover-symbolic.svg'
         close_clicked_icon = base/'window-close-clicked-symbolic.svg'
 
         max_icon = base/'go-up-symbolic.svg'
@@ -41,20 +47,17 @@ class Header(Box):
         min_icon = base/'go-down-symbolic.svg'
         min_hover_icon = base/'go-down-hover-symbolic.svg'
         min_clicked_icon = base/'go-down-clicked-symbolic.svg'
-
-        if frame._platform.de == 'plasma':
-            pass
             
         self._close_control = ControlButton(
-            close_icon, close_hover_icon, close_clicked_icon)
+            desktop, close_icon, close_hover_icon, close_clicked_icon)
         self._close_control.released.connect(lambda _: frame.close())
 
         self._max_control = ControlButton(
-            max_icon, max_hover_icon, max_clicked_icon)
+            desktop, max_icon, max_hover_icon, max_clicked_icon)
         self._max_control.released.connect(lambda _: frame.toggle_maximize())
         
         self._min_control = ControlButton(
-            min_icon, min_hover_icon, min_clicked_icon)
+            desktop, min_icon, min_hover_icon, min_clicked_icon)
         self._min_control.released.connect(
             lambda _: setattr(frame, 'frame_state', FrameState.MIN))
         
@@ -63,10 +66,10 @@ class Header(Box):
         self._left_container = self.add(Row(fill=Fill.NONE, align=Align.START))
         self._left_container.spacing = self._control_spacing
         self._left = self.add(Row(fill=Fill.X, align=Align.START))
-        self._left.padding = 2, 0, 0, 4
+        self._left.margin = 2, 0, 0, 4
         self.add(DragArea('Title', center=frame))
         self._right = self.add(Row(fill=Fill.X, align=Align.END))
-        self._right.padding = 2, 0, 0, 4
+        self._right.margin = 2, 4, 0, 0
         self._right_container = self.add(Row(fill=Fill.NONE, align=Align.END))
         self._right_container.spacing = self._control_spacing
 
@@ -90,6 +93,8 @@ class Header(Box):
             else:
                 adder.add(self._app_icon)
                 w += self._app_icon.width + self._control_spacing
+        
+        print(self._close_control.width, self._max_control.width, self._min_control.width, self._app_icon.width)
         if len(items) > 1: adder.width = w - self._control_spacing
     
     @property

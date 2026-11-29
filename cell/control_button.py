@@ -10,18 +10,26 @@ from ..flag import Fill
 class ControlButton(Cell):
     """..."""
     def __init__(self,
+            desktop: str,
             icon_base: str = '', icon_hover: str = '', icon_pressed: str = '',
-            width: int = 22, height: int = 22, *args, **kwargs) -> None:
+            *args, **kwargs) -> None:
         """..."""
         super().__init__(fill=Fill.NONE, *args, **kwargs)
         self._invalidate_item = None
 
+        self._desktop = desktop
         self._icon_base_path = icon_base
         self._icon_hover_path = icon_hover
         self._icon_pressed_path = icon_pressed
 
+        width, height, icon_w, icon_h = 22, 22, 18, 18
+        if 'windows' in desktop:
+            width, height, icon_w, icon_h = 46, 29, 46, 29
+
         self.width = width
         self.height = height
+        self._base_width = width
+        self._base_height = height
         self._elided = None
 
         self._resize_width = 0
@@ -29,8 +37,8 @@ class ControlButton(Cell):
 
         self._icon_x = 0
         self._icon_y = 0
-        self._icon_w = 18
-        self._icon_h = 18
+        self._icon_w = icon_w
+        self._icon_h = icon_h
 
         self._tt_icon_base = None
         self._tt_icon_hover = None

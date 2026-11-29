@@ -21,9 +21,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="true"
-     inkscape:zoom="15.999999"
-     inkscape:cx="26.531251"
-     inkscape:cy="9.7812504"
+     inkscape:zoom="11.313709"
+     inkscape:cx="23.157747"
+     inkscape:cy="28.59363"
      inkscape:window-width="1366"
      inkscape:window-height="736"
      inkscape:window-x="0"
@@ -299,15 +299,14 @@
     </style><g
      id="g3"
      transform="translate(28)"
-     style="fill:#c42b1d;fill-opacity:1"><circle
-       style="fill:#e11300;fill-opacity:0.5;stroke-width:4.375;stroke-linecap:round;stroke-linejoin:round;paint-order:markers stroke fill"
-       id="path480"
-       cx="11"
-       cy="7"
-       r="7" /><path
+     style="fill:#c42b1d;fill-opacity:1"><path
        id="rect2"
+       style="fill:#c42b1d;fill-opacity:0.5;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke fill markers"
+       d="M -28,-0.0097656 V 28.990234 h 46 v -19 V 9 7.990234 c 0,-4.39721 -3.512895,-7.9426436 -7.896484,-7.9980465 l -0.002,-0.00195 H 10 8 Z" /><path
+       id="path1991"
        style="fill:#c42b1d;fill-opacity:1;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke fill markers"
-       d="M -28,0 V 29 H 18 V 10 9.0097656 8 C 18,3.6027895 14.487105,0.05735604 10.103516,0.00195313 L 10.101562,0 H 10 8 Z" /><path
+       d="M -28,-1.55e-6 V 28.990234 H 17 V 9.9999986 9.0097646 7.999998 C 17,3.6027881 13.487105,0.05735445 9.1035158,0.00195155 l -0.002,-0.00195 h -0.101516 -2 z"
+       sodipodi:nodetypes="cccccsccccc" /><path
        id="path895"
        style="fill:#e5e5e5;fill-opacity:1;stroke-width:0.614082;stroke-linecap:round;stroke-linejoin:round;paint-order:markers stroke fill"
        d="M -9.1328125,9.5 -10,10.367188 -9.4335938,10.933594 -9.25,11.117188 -8.6835938,11.683594 -5.8691406,14.5 -8.6835938,17.316406 -9.25,17.882812 -9.4335938,18.066406 -10,18.632812 -9.1328125,19.5 -8.5664062,18.933594 -8.3828125,18.75 -7.8164062,18.183594 -5,15.369141 -2.1835938,18.183594 -1.6171875,18.75 -1.4335938,18.933594 -0.8671875,19.5 0,18.632812 -0.56640625,18.066406 -0.75,17.882812 -1.3164062,17.316406 -4.1308594,14.5 -1.3164062,11.683594 -0.75,11.117188 -0.56640625,10.933594 0,10.367188 -0.8671875,9.5 -1.4335938,10.066406 -1.6171875,10.25 -2.1835938,10.816406 -5,13.630859 -7.8164062,10.816406 -8.3828125,10.25 -8.5664062,10.066406 Z" /></g><style
