@@ -25,9 +25,13 @@ class Header(Box):
 
         self.margin = -2, 4, 5, 4
         self._control_spacing = 3
-        desktop, alt = frame._platform.de, 'b-'
+        desktop, alt, dark = frame._platform.de_mode, '', ''
 
-        if 'windows' in desktop:
+        if frame._platform.is_dark: dark = '-symbolic'
+
+        if 'plasma' in desktop:
+            alt = '-b'
+        elif 'windows' in desktop or 'glitch' in desktop:
             alt = ''
             self.margin = -2, 0, 5, 0
             self._control_spacing = 0
@@ -36,17 +40,17 @@ class Header(Box):
         base = buttons_path/desktop
         default_app_icon = PATH/'static'/'icons'/'app.svg'
         
-        close_icon = base/f'window-close-{alt}symbolic.svg'
-        close_hover_icon = base/f'window-close-{alt}hover-symbolic.svg'
-        close_clicked_icon = base/'window-close-clicked-symbolic.svg'
+        close_icon = base/f'window-close{alt}{dark}.svg'
+        close_hover_icon = base/f'window-close{alt}-hover{dark}.svg'
+        close_clicked_icon = base/f'window-close-clicked{dark}.svg'
 
-        max_icon = base/'go-up-symbolic.svg'
-        max_hover_icon = base/'go-up-hover-symbolic.svg'
-        max_clicked_icon = base/'go-up-clicked-symbolic.svg'
+        max_icon = base/f'go-up{dark}.svg'
+        max_hover_icon = base/f'go-up-hover{dark}.svg'
+        max_clicked_icon = base/f'go-up-clicked{dark}.svg'
 
-        min_icon = base/'go-down-symbolic.svg'
-        min_hover_icon = base/'go-down-hover-symbolic.svg'
-        min_clicked_icon = base/'go-down-clicked-symbolic.svg'
+        min_icon = base/f'go-down{dark}.svg'
+        min_hover_icon = base/f'go-down-hover{dark}.svg'
+        min_clicked_icon = base/f'go-down-clicked{dark}.svg'
             
         self._close_control = ControlButton(
             desktop, close_icon, close_hover_icon, close_clicked_icon)
@@ -67,9 +71,11 @@ class Header(Box):
         self._left_container.spacing = self._control_spacing
         self._left = self.add(Row(fill=Fill.X, align=Align.START))
         self._left.margin = 2, 0, 0, 4
+        self._left.spacing = 2
         self.add(DragArea('Title', center=frame))
         self._right = self.add(Row(fill=Fill.X, align=Align.END))
         self._right.margin = 2, 4, 0, 0
+        self._right.spacing = 2
         self._right_container = self.add(Row(fill=Fill.NONE, align=Align.END))
         self._right_container.spacing = self._control_spacing
 
@@ -94,8 +100,7 @@ class Header(Box):
                 adder.add(self._app_icon)
                 w += self._app_icon.width + self._control_spacing
         
-        print(self._close_control.width, self._max_control.width, self._min_control.width, self._app_icon.width)
-        if len(items) > 1: adder.width = w - self._control_spacing
+        adder.width = w - self._control_spacing
     
     @property
     def left(self) -> Row:

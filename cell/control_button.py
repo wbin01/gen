@@ -23,7 +23,7 @@ class ControlButton(Cell):
         self._icon_pressed_path = icon_pressed
 
         width, height, icon_w, icon_h = 22, 22, 18, 18
-        if 'windows' in desktop:
+        if 'windows' in desktop or 'glitch' in desktop:
             width, height, icon_w, icon_h = 46, 29, 46, 29
 
         self.width = width

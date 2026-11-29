@@ -18,7 +18,8 @@ class Platform(object):
         # Properties
         self._accent_color = '#FF3C8CBD'
         self._controls_order = None
-        self._de = self._args('desktop')
+        self._de = self._os_desk.desktop_environment
+        self._de_mode = self._args('desktop')
         self._display_server = None
         self._global_menu = None
         self._icon_theme = None
@@ -49,7 +50,7 @@ class Platform(object):
 
         self._controls_order = ('icon',), ('min', 'max', 'close')
 
-        if self.de == 'cinnamon':
+        if self.de_mode == 'cinnamon':
             cmd = subprocess.run(
                 'gsettings get org.cinnamon.desktop.wm.preferences '
                 'button-layout', shell=True, capture_output=True, text=True)
@@ -64,10 +65,10 @@ class Platform(object):
                 self._controls_order = tuple(
                     buttons_l.split(',')), tuple(buttons_r.split(','))
 
-        elif self.de == 'pantheon':
+        elif self.de_mode == 'pantheon':
             self._controls_order = ('close',), ('max',)
 
-        elif self.de == 'plasma':
+        elif self.de_mode == 'plasma':
             if not self._kwinrc:
                 self._controls_order = ('close', 'max', 'min'), ('icon',)
 
@@ -91,7 +92,7 @@ class Platform(object):
                 d[x] for x in right_buttons
                 if x == 'X' or x == 'A' or x == 'I' or x == 'M')
 
-        elif self.de == 'glitch':
+        elif self.de_mode == 'glitch':
             self._controls_order = ('min',), ('close',)
 
         return self._controls_order
@@ -104,6 +105,15 @@ class Platform(object):
     @de.setter
     def de(self, desktop_environment: str | None) -> None:
         self._de = desktop_environment
+    
+    @property
+    def de_mode(self) -> str:
+        """..."""
+        return self._de_mode
+
+    @de_mode.setter
+    def de_mode(self, desktop_environment_mode: str | None) -> None:
+        self._de_mode = desktop_environment_mode
 
     @property
     def display_server(self) -> str:
