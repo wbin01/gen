@@ -88,3 +88,17 @@ def plasma_color_to_hex(plasma_rgba: str, alternative_hex: str = None) -> str:
     else:
         color = int(color[0]), int(color[1]), int(color[2]), int(color[3])
     return rgba_to_hex(color)
+
+def plasma_color_to_rgba(plasma_rgba: str, alternative_hex: str = None) -> str:
+    """Convert KDE Plasma color config to valid rgba color."""
+    if ',' not in plasma_rgba:
+        return alternative_hex
+    
+    color = plasma_rgba.replace(' ', '').split(',')
+    len_color = len(color)
+
+    if len_color == 3:
+        color = int(color[0]), int(color[1]), int(color[2]), 255
+    else:
+        color = int(color[0]), int(color[1]), int(color[2]), int(color[3])
+    return color

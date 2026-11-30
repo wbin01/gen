@@ -7,6 +7,7 @@ import sys
 from .icon import Icon
 from .os_desk import OSDesk
 from .style import Style
+from .sys_theme import SysTheme
 from ..tools import color, DesktopEntry
 
 
@@ -25,7 +26,6 @@ class Platform(object):
         self._icon_theme = None
         self._os = None
         self._theme = None
-        self._style = None
         self._is_dark = False
 
         # Set
@@ -35,6 +35,8 @@ class Platform(object):
         self._kwinrc = self._set_kwinrc()
         self._lxqt_conf = self._set_lxqt_conf()
         self._set_themes()
+        
+        self._style = Style(self)
 
     @property
     def control_buttons_order(self) -> tuple:
