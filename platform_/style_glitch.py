@@ -11,7 +11,7 @@ class StyleGlitch(object):
         self.accent_color = (60, 100, 150, 255)
         
         # Frame
-        self.frame_bg_color = (20, 20, 20, 240)
+        self.frame_bg_color = (20, 20, 20, 250)
         self.frame_bd = 1
         self.frame_bd_color = (55, 55, 55, 200)
         self.frame_rd = 8
@@ -44,14 +44,14 @@ class StyleGlitch(object):
         self.layout_rd = 4
 
         # DragArea
-        self.drag_area_bg_color = (35, 35, 35, 100)
+        self.drag_area_bg_color = (0, 0, 0, 0)  # (35, 35, 35, 100)
         self.drag_area_font_color = (200, 200, 200, 255)
         self.drag_area_font = 'DejaVuSans.ttf'
         self.drag_area_font_size = 12
         
         # Button
-        self.button_font_color = (200, 200, 200, 255)  # (18, 18, 18, 255)
-        self.button_bg_color = (35, 35, 35, 255)  # (229, 229, 229, 255)
+        self.button_font_color = (200, 200, 200, 255)
+        self.button_bg_color = (35, 35, 35, 255)
         self.button_bd_color = (55, 55, 55, 200)
         self.button_bd = 1
         self.button_font = 'DejaVuSans.ttf'
@@ -127,7 +127,6 @@ class StyleGlitch(object):
         self.cls_checked_ck_font_color = (200, 200, 200, 255)
         self.cls_checked_ck_bg_color = (50, 63, 88, 255)
         self.cls_checked_ck_bd_color = (60, 100, 150, 255)
-
 
         # DEFAULT class
         self.cls_default_font_color = (200, 200, 200, 255)
