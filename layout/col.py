@@ -6,6 +6,7 @@ class Col(Container):
     """..."""
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        self._type_class = 'Col'
     
     def __repr__(self) -> str:
         return f'{self.__class__.__name__}()'

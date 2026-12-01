@@ -6,6 +6,7 @@ class Row(Container):
     """..."""
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        self._type_class = 'Row'
         self._orientation = 'HORIZONTAL'
     
     def __repr__(self) -> str:

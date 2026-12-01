@@ -12,6 +12,7 @@ class Layout(UIObject):
         """..."""
         super().__init__(*args, **kwargs)
         self._base_class = 'Layout'
+        self._type_class = 'Layout'
         self._orientation = 'VERTICAL'
 
         self._drawer = None

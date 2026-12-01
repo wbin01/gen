@@ -198,17 +198,14 @@ class Drawer(object):
                 self._renderer, cx - dx, cy + dy, cx + dx, cy + dy)
 
     def _rounded_rect_antialiasing(
-            self, x: float, y: float, w: float, h: float, 
-            # r_tl: float, r_tr: float, r_br: float, r_bl: float, 
-            color=(255, 255, 255, 255), r: int = 8, segments: int = 16, aa_width: float = 0.5):
-        """
-        Desenha um retângulo arredondado com cantos individuais, antialiasing suave
-        e ZERO halo/sombra quando sobreposto à mesma cor (via Alpha Pré-Multiplicado).
-        """
-        r_tl = r
-        r_tr = r
-        r_br = r
-        r_bl = r
+            self, x: float, y: float, w: float, h: float,
+            color: tuple = (255, 255, 255, 255), r: int | tuple = 8,
+            segments: int = 16, aa_width: float = 0.8) -> None:
+        if isinstance(r, int):
+            r_tl = r_tr = r_br = r_bl = r
+        else:
+            r_tl, r_tr, r_br, r_bl = r[0], r[1], r[2], r[3]
+        
         # Correção: acessando os índices da tupla color corretamente
         a_raw = color[3] if len(color) > 3 else 255
         if a_raw <= 0:
@@ -229,7 +226,6 @@ class Drawer(object):
 
         inner_color = sdl3.SDL_FColor(r_pre, g_pre, b_pre, a_norm)
         # Na borda externa, RGB também precisa ser 0.0 no modo pré-multiplicado!
-        # outer_color = sdl3.SDL_FColor(0.0, 0.0, 0.0, 0.0)
         outer_color = sdl3.SDL_FColor(r_pre, g_pre, b_pre, 0.0)
 
         inner_points = []
@@ -299,8 +295,8 @@ class Drawer(object):
         sdl3.SDL_GetRenderDrawBlendMode(self._renderer, ctypes.byref(old_blend))
 
         # Ativa o Blend Pré-Multiplicado
-        sdl3.SDL_SetRenderDrawBlendMode(self._renderer, sdl3.SDL_BLENDMODE_BLEND_PREMULTIPLIED)
-        # sdl3.SDL_SetRenderDrawBlendMode(self._renderer, sdl3.SDL_BLENDMODE_BLEND)
+        # sdl3.SDL_SetRenderDrawBlendMode(self._renderer, sdl3.SDL_BLENDMODE_BLEND_PREMULTIPLIED)
+        sdl3.SDL_SetRenderDrawBlendMode(self._renderer, sdl3.SDL_BLENDMODE_BLEND)
         
         sdl3.SDL_RenderGeometry(self._renderer, None, vertices, total_vertices, indices, total_indices)
 
@@ -309,26 +305,14 @@ class Drawer(object):
         # sdl3.SDL_SetRenderDrawBlendMode(self._renderer, sdl3.SDL_BLENDMODE_NONE)
 
     def _rounded_rect(
-            self, x: float, y: float, w: float, h: float, 
-            # r_tl: float, r_tr: float, r_br: float, r_bl: float, 
-            color=(255, 255, 255, 255), r: int = 8, segments: int = 12):
-        """
-        Desenha um retângulo preenchido com raios individuais para cada canto usando SDL_RenderGeometry.
-        
-        Parâmetros:
-        - renderer: O ponteiro SDL_Renderer.
-        - x, y, w, h: Posição e dimensões do retângulo.
-        - r_tl: Raio superior esquerdo (Top-Left).
-        - r_tr: Raio superior direito (Top-Right).
-        - r_br: Raio inferior direito (Bottom-Right).
-        - r_bl: Raio inferior esquerdo (Bottom-Left).
-        - color: Tupla RGBA (0-255).
-        - segments: Quantidade de subdivisões por canto (maior = mais suave).
-        """
-        r_tl = r
-        r_tr = r
-        r_br = r
-        r_bl = r
+            self, x: float, y: float, w: float, h: float,
+            color: tuple = (255, 255, 255, 255), r: int | tuple = 8,
+            segments: int = 12) -> None:
+        if isinstance(r, int):
+            r_tl = r_tr = r_br = r_bl = r
+        else:
+            r_tl, r_tr, r_br, r_bl = r[0], r[1], r[2], r[3]
+
         # Limita os raios para não ultrapassarem a metade da largura ou altura
         max_r = min(w / 2.0, h / 2.0)
         r_tl = max(0.0, min(r_tl, max_r))

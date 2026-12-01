@@ -75,6 +75,7 @@ class Container(Margin, Padding, Size, Add, Layout):
                 to the bottom.
         """
         super().__init__(*args, **kwargs)
+        self._type_class = 'Container'
         if width: self.width = width
         if height: self.height = height
         self.margin = margin

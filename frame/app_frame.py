@@ -118,6 +118,7 @@ class AppFrame(SysFrame):
             self, width: int = 400, height: int = 400,
             *args, **kwargs) -> None:
         super().__init__(width=width, height=height, *args, **kwargs)
+        self._type_class = 'AppFrame'
         self._header = self.add(Header(self))
     
     @property

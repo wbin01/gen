@@ -14,7 +14,7 @@ class StyleGlitch(object):
         self.frame_bg_color = (20, 20, 20, 250)
         self.frame_bd = 1
         self.frame_bd_color = (55, 55, 55, 200)
-        self.frame_rd = 8
+        self.frame_rd = 8, 8, 8, 8
 
         self.frame_in_bg_color = (20, 20, 20, 240)
         self.frame_in_bd_color = (55, 55, 55, 200)
@@ -23,7 +23,7 @@ class StyleGlitch(object):
         self.sys_frame_bg_color = (20, 20, 20, 240)
         self.sys_frame_bd = 1
         self.sys_frame_bd_color = (55, 55, 55, 200)
-        self.sys_frame_rd = 8
+        self.sys_frame_rd = 8, 8, 8, 8
 
         self.sys_frame_in_bg_color = (20, 20, 20, 240)
         self.sys_frame_in_bd_color = (55, 55, 55, 200)
@@ -32,7 +32,7 @@ class StyleGlitch(object):
         self.app_frame_bg_color = (20, 20, 20, 240)
         self.app_frame_bd = 1
         self.app_frame_bd_color = (55, 55, 55, 200)
-        self.app_frame_rd = 8
+        self.app_frame_rd = 8, 8, 8, 8
 
         self.app_frame_in_bg_color = (20, 20, 20, 240)
         self.app_frame_in_bd_color = (55, 55, 55, 200)
@@ -57,7 +57,7 @@ class StyleGlitch(object):
         self.button_font = 'DejaVuSans.ttf'
         self.button_font_size = 12
         self.button_pd = 10
-        self.button_rd = 6
+        self.button_rd = 6, 6, 6, 6
 
         self.button_hv_font_color = (200, 200, 200, 255)
         self.button_hv_bg_color = (40, 45, 55, 255)
@@ -69,10 +69,10 @@ class StyleGlitch(object):
         
         # ToolButton
         self.tool_button_bg_color = (35, 35, 35, 255)
-        self.tool_button_bd_color = (55, 55, 55, 200)
+        self.tool_button_bd_color = (35, 35, 35, 255)  # (55, 55, 55, 200)
         self.tool_button_bd = 1
         self.tool_button_pd = 10
-        self.tool_button_rd = 6
+        self.tool_button_rd = 6, 6, 6, 6
 
         self.tool_button_hv_bg_color = (40, 45, 55, 255)
         self.tool_button_hv_bd_color = (45, 70, 100, 255)
@@ -85,7 +85,7 @@ class StyleGlitch(object):
         self.control_button_bd_color = (0, 0, 0, 0)
         self.control_button_bd = 1
         self.control_button_pd = 10
-        self.control_button_rd = 6
+        self.control_button_rd = 6, 6, 6, 6
 
         self.control_button_hv_bg_color = (0, 0, 0, 0)
         self.control_button_hv_bd_color = (0, 0, 0, 0)
@@ -102,7 +102,7 @@ class StyleGlitch(object):
         self.input_font = 'DejaVuSans.ttf'
         self.input_font_size = 14
         self.input_pd = 8
-        self.input_rd = 6
+        self.input_rd = 6, 6, 6, 6
 
         self.input_hv_font_color = (200, 200, 200, 255)
         self.input_hv_bg_color = (10, 10, 10, 240)

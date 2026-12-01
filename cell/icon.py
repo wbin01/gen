@@ -14,6 +14,7 @@ class Icon(Cell):
             *args, **kwargs) -> None:
         """..."""
         super().__init__(fill=Fill.NONE, *args, **kwargs)
+        self._type_class = 'Icon'
         self._invalidate_item = None
 
         self._icon_name = icon_name

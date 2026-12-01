@@ -14,6 +14,7 @@ class Cell(Margin, Padding, Size, UIObject):
         """..."""
         super().__init__(*args, **kwargs)
         self._base_class = 'Cell'
+        self._type_class = 'Cell'
         
         self._drawer = None
         self._fill = fill

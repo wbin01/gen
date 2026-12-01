@@ -13,6 +13,7 @@ class SysFrame(Frame):
     def __init__(self, width: int = 300, height: int = 300,
             *args, **kwargs) -> None:
         super().__init__(width=width, height=height, *args, **kwargs)
+        self._type_class = 'SysFrame'
         # Signal
         self.entered_fullscreen = Signal(self)
         self.exited_fullscreen = Signal(self)

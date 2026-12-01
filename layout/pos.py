@@ -9,6 +9,7 @@ class Pos(Add, Layout):
     def __init__(self, *args, **kwargs) -> None:
         """..."""
         super().__init__(*args, **kwargs)
+        self._type_class = 'Pos'
         self.margin = 0, 0, 0, 0
         self.width = 0
         self.height = 0

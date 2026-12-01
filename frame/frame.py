@@ -27,6 +27,7 @@ class Frame(UIObject):
         """..."""
         super().__init__(*args, **kwargs)
         self._base_class = 'Frame'
+        self._type_class = 'Frame'
         self._title = title
         self._x = x
         self._y = y
@@ -271,9 +272,10 @@ class Frame(UIObject):
             self._container._redraw('REBUILD')
 
     def _draw_obj(self, mode) -> None:
-        bg_color = self._style.Frame['BASE']['background-color']
-        bd_color = self._style.Frame['BASE']['border-color']
-        bd_radius = self._style.Frame['BASE']['radius']
+        style_frame = getattr(self._style, self._type_class)
+        bg_color = style_frame['BASE']['background-color']
+        bd_color = style_frame['BASE']['border-color']
+        bd_radius = style_frame['BASE']['radius']
 
         flags = sdl3.SDL_GetWindowFlags(self._frame)
         if (flags & sdl3.SDL_WINDOW_FULLSCREEN or

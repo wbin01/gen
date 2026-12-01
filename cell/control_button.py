@@ -15,6 +15,7 @@ class ControlButton(Cell):
             *args, **kwargs) -> None:
         """..."""
         super().__init__(fill=Fill.NONE, *args, **kwargs)
+        self._type_class = 'ControlButton'
         self._invalidate_item = None
 
         self._desktop = desktop
@@ -195,15 +196,13 @@ class ControlButton(Cell):
         self._icon_y = self._y + (self.height//2)-(self._icon_h//2)
     
     def _draw_rects(self, state: str = 'BASE'):
-        radius = self.style['BASE']['radius']
-        border = self.style['BASE']['border']
+        rd = self.style['BASE']['radius']
+        bd = self.style['BASE']['border']
         bg_color = self.style[state]['background-color']
         bd_color = self.style[state]['border-color']
-        bd_space = border * 2
+        bd_space = bd * 2
 
-        if border:
-            self._drawer.rect(0, 0, self.width, self.height, bd_color, radius)
-        
+        if bd: self._drawer.rect(0, 0, self.width, self.height, bd_color, rd)
+        r = rd[0] - bd, rd[1] - bd, rd[2] - bd, rd[3] - bd
         self._drawer.rect(
-            border, border, self.width - bd_space, self.height - bd_space,
-            bg_color, radius - border)
+            bd, bd, self.width - bd_space, self.height - bd_space, bg_color, r)
