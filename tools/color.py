@@ -102,3 +102,30 @@ def plasma_color_to_rgba(plasma_rgba: str, alternative_hex: str = None) -> str:
     else:
         color = int(color[0]), int(color[1]), int(color[2]), int(color[3])
     return color
+
+def mix_rgba(bg, fg):
+    """
+    Calcula a cor resultante de 'fg' (frente) sobre 'bg' (fundo).
+    Formato esperado: tupla (R, G, B, A) com todos os valores inteiros de 0 a 255.
+    """
+    r_fg, g_fg, b_fg, a_fg_int = fg
+    r_bg, g_bg, b_bg, a_bg_int = bg
+
+    # Normaliza o Alpha de (0-255) para (0.0-1.0)
+    a_fg = a_fg_int / 255.0
+    a_bg = a_bg_int / 255.0
+
+    # 1. Calcula o Alpha final (0.0 a 1.0)
+    a_out = a_fg + a_bg * (1.0 - a_fg)
+
+    # Evita divisão por zero se ambas as cores forem 100% transparentes
+    if a_out == 0:
+        return (0, 0, 0, 0)
+
+    # 2. Calcula os canais R, G e B
+    r_out = (r_fg * a_fg + r_bg * a_bg * (1.0 - a_fg)) / a_out
+    g_out = (g_fg * a_fg + g_bg * a_bg * (1.0 - a_fg)) / a_out
+    b_out = (b_fg * a_fg + b_bg * a_bg * (1.0 - a_fg)) / a_out
+
+    # Retorna tudo arredondado para inteiros de 0 a 255
+    return (round(r_out), round(g_out), round(b_out), round(a_out * 255))

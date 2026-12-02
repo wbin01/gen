@@ -291,7 +291,8 @@ class Style(object):
             }
     
     def _plasma_style(self) -> None:
-        self._glitch_style()
+        from .style_plasma import StylePlasma
+        self.stl = StylePlasma(self.platform)
     
     def _windows_style(self) -> None:
         self._glitch_style()
